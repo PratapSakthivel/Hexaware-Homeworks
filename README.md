@@ -65,6 +65,22 @@ Hexaware-Homeworks/
 │   ├── Set1_OrderValidationRules/          # Set 1: Order Validation Rules
 │   ├── Set2_FeeDiscountEngine/             # Set 2: Fee and Discount Engine
 │   └── Set3_InvoiceDueDateCalculator/      # Set 3: Invoice Due-Date Calculator
+├── Day-16/                                 # Day 16: Exception Handling and Stream API
+│   ├── Set1_PaymentFileIngestion/          # Set 1: Payment File Ingestion
+│   ├── Set2_ServerLogAnalytics/            # Set 2: Server Log Analytics
+│   └── Set3_SalesAnalyticsReconciliation/  # Set 3: Sales Analytics & SQL Reconciliation
+├── Day-17/                                 # Day 17: Threads, Virtual Threads and JDBC
+│   ├── Set1_OrderServicePersistence/       # Set 1: Order Service Persistence Layer
+│   ├── Set2_BankTransferConcurrency/       # Set 2: Bank Transfer Service with Concurrency
+│   └── Set3_LearnerProgressService/        # Set 3: Learner Progress Service
+├── Day-18/                                 # Day 18: Testing Fundamentals, JUnit 5 and Mockito
+│   ├── Set1_LoanRulesTestSuite/            # Set 1: Loan Rules Test Suite
+│   ├── Set2_BookingServiceMockito/         # Set 2: Booking Service with Mockito
+│   └── Set3_DefectReproductionFix/         # Set 3: Defect Reproduction and Fix
+├── Day-20/                                 # Day 20: Version Control with Git
+│   ├── Set1_PaymentsServiceRepo/           # Set 1: Payments Service Repository
+│   ├── Set2_HealthcareReportingRepo/       # Set 2: Healthcare Reporting Repository
+│   └── Set3_RetailPricingEngineRepo/       # Set 3: Retail Pricing Engine Repository
 └── .gitignore
 ```
 
@@ -236,6 +252,46 @@ All three modern Java 8 functional programming sets for **Day 15** are housed in
 | **[Set 1: Order Validation Rules](./Day-15/Set1_OrderValidationRules)** | E-Commerce Order Pipeline | 5 `Predicate<Order>` objects combined via `and`, `or`, and `negate`, `Stream.filter`, `Function`/`BiFunction`/`UnaryOperator` pricing pipelines, modern `Optional` null-safety (`map`, `orElse`). | [View Null Handling Note](./Day-15/Set1_OrderValidationRules/null_handling_before_after.md) |
 | **[Set 2: Fee and Discount Engine](./Day-15/Set2_FeeDiscountEngine)** | Academic Billing Pipeline | Custom `@FunctionalInterface DiscountRule` with default method, chaining via `andThen` and `compose`, 4 kinds of method references (static, bound, unbound, ctor), correcting `Optional` anti-patterns. | [View Refactoring Note](./Day-15/Set2_FeeDiscountEngine/refactoring_comparison.md) |
 | **[Set 3: Invoice Due-Date Calculator](./Day-15/Set3_InvoiceDueDateCalculator)** | Global Multi-Zone Billing | `LocalDate`, `Period`, and `ChronoUnit` net-30 day calculations, multi-timezone conversions (`ZonedDateTime` across UTC, Asia/Kolkata, America/New_York), working-day calculator skipping holidays. | [View Timezone Cases](./Day-15/Set3_InvoiceDueDateCalculator/timezone_and_boundary_cases.md) |
+
+---
+
+## Day 16 – Exception Handling and Stream API
+
+| Module | Business Domain | Key Concepts & Deliverables | Documentation |
+| :--- | :--- | :--- | :---: |
+| **[Set 1: Payment File Ingestion](./Day-16/Set1_PaymentFileIngestion)** | Payment Ops | Custom exception hierarchy (`PaymentException` -> `ValidationException` -> `InvalidAmountException`), `try-with-resources` (`AuditWriter`), `Collectors.groupingBy`. | [View Error Report](./Day-16/Set1_PaymentFileIngestion/error_summary_report.md) |
+| **[Set 2: Server Log Analytics](./Day-16/Set2_ServerLogAnalytics)** | DevOps / SRE | `Files.lines`, `flatMap(Optional::stream)`, `averagingDouble`, `reduce` vs `max`, parallel stream comparison. | [View Comparison](./Day-16/Set2_ServerLogAnalytics/stream_vs_loop_comparison.md) |
+| **[Set 3: Sales Analytics & SQL Reconciliation](./Day-16/Set3_SalesAnalyticsReconciliation)** | Retail Analytics | Multi-level `groupingBy`, `partitioningBy`, custom `DataQualityException`, Java vs MySQL reconciliation. | [View Reconciliation](./Day-16/Set3_SalesAnalyticsReconciliation/reconciliation_note.md) |
+
+---
+
+## Day 17 – Threads, Virtual Threads and JDBC
+
+| Module | Business Domain | Key Concepts & Deliverables | Documentation |
+| :--- | :--- | :--- | :---: |
+| **[Set 1: Order Service Persistence](./Day-17/Set1_OrderServicePersistence)** | Order Persistence | `OrderDao` CRUD with `PreparedStatement`, `CallableStatement` (`sp_place_order`), SQL injection prevention, virtual-thread executor. | [View Security & Rollback](./Day-17/Set1_OrderServicePersistence/sql_injection_and_rollback.md) |
+| **[Set 2: Bank Transfer Concurrency](./Day-17/Set2_BankTransferConcurrency)** | Core Banking | Race condition fix (`synchronized`, `AtomicLong`), 10,000 virtual threads I/O benchmark, `ConcurrentHashMap`. | [View Timing Note](./Day-17/Set2_BankTransferConcurrency/timing_and_rollback.md) |
+| **[Set 3: Learner Progress Service](./Day-17/Set3_LearnerProgressService)** | EdTech Platform | `LearnerDao` batch updates (`addBatch`/`executeBatch`), HikariCP connection pooling design note. | [View Design Note](./Day-17/Set3_LearnerProgressService/design_note.md) |
+
+---
+
+## Day 18 – Testing Fundamentals, JUnit 5 and Mockito
+
+| Module | Business Domain | Key Concepts & Deliverables | Documentation |
+| :--- | :--- | :--- | :---: |
+| **[Set 1: Loan Rules Test Suite](./Day-18/Set1_LoanRulesTestSuite)** | Retail Banking | JUnit 5 `@ParameterizedTest`, `@CsvSource`, `@ValueSource`, `@Tag`, `@Disabled`, `assertAll`, JaCoCo coverage note. | [View Test Design](./Day-18/Set1_LoanRulesTestSuite/test_design_and_coverage.md) |
+| **[Set 2: Booking Service with Mockito](./Day-18/Set2_BookingServiceMockito)** | Travel Booking | `@Mock`, `@InjectMocks`, `@Captor`, `when/thenReturn`, `verify`, `never` for `BookingDao` and `PaymentGateway`. | [View BookingServiceTest](./Day-18/Set2_BookingServiceMockito/src/test/java/com/hexaware/booking/BookingServiceTest.java) |
+| **[Set 3: Defect Reproduction & Fix](./Day-18/Set3_DefectReproductionFix)** | E-Commerce Discounts | Fixed double-stacking coupon + loyalty discount bug, `@BeforeAll`/`@AfterAll` lifecycle, test strategy note. | [View Strategy Note](./Day-18/Set3_DefectReproductionFix/test_strategy_note.md) |
+
+---
+
+## Day 20 – Version Control with Git
+
+| Module | Business Domain | Key Concepts & Deliverables | Documentation |
+| :--- | :--- | :--- | :---: |
+| **[Set 1: Payments Service Repository](./Day-20/Set1_PaymentsServiceRepo)** | Payments Team | `.gitignore`, PR review comments, 3-file merge conflict resolution, `git stash`, `git reflog` recovery. | [View Git Log & Notes](./Day-20/Set1_PaymentsServiceRepo/README.md) |
+| **[Set 2: Healthcare Reporting Repository](./Day-20/Set2_HealthcareReportingRepo)** | Healthcare Analytics | `develop` & feature branches, `rebase`, `--no-ff` vs fast-forward, `tag v1.0.0`, `git revert`, GitFlow recommendation. | [View GitFlow Notes](./Day-20/Set2_HealthcareReportingRepo/README.md) |
+| **[Set 3: Retail Pricing Engine Repository](./Day-20/Set3_RetailPricingEngineRepo)** | Retail Pricing | Fork/upstream sync, PR checklist, `git bisect`, `git cherry-pick`, Trunk-Based Development recommendation. | [View Trunk-Based Notes](./Day-20/Set3_RetailPricingEngineRepo/README.md) |
 
 
 
